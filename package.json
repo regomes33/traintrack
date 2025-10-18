@@ -1,0 +1,28 @@
+{
+  "name": "traintrack",
+  "version": "1.0.0",
+  "description": "Complete fitness tracking app for mobile and web",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "packages/mobile",
+    "packages/web"
+  ],
+  "scripts": {
+    "install-all": "npm install",
+    "dev:mobile": "cd packages/mobile && npm start",
+    "dev:web": "cd packages/web && npm start",
+    "build:mobile:android": "cd packages/mobile && eas build --platform android",
+    "build:mobile:ios": "cd packages/mobile && eas build --platform ios",
+    "build:web": "cd packages/web && npm run build",
+    "test": "npm run test -w packages/shared && npm run test -w packages/web",
+    "lint": "eslint packages/*/src --fix",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.14.0",
+    "@typescript-eslint/parser": "^6.14.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.3"
+  }
+}
